@@ -132,6 +132,11 @@ def home():
     return {"status": "ok", "message": "Invoice Intelligence API is running"}
 
 
+@app.post("/")
+def extract_root(req: ExtractRequest):
+    return extract(req)
+
+
 @app.post("/extract")
 def extract(req: ExtractRequest):
     last_error = None
